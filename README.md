@@ -20,7 +20,7 @@ The primary site navigation is:
 - Code of Conduct (`/codeofconduct`)
 - Thank you (`/thanks`)
 
-This codebase is adapted from [microsoft/opensource.microsoft.com](https://github.com/microsoft/opensource.microsoft.com) (MIT licensed).
+This codebase is adapted from [khulnasoft/opensource.khulnasoft.com](https://github.com/khulnasoft/opensource.khulnasoft.com) (MIT licensed).
 
 # Configuration
 
