@@ -3,21 +3,21 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 //
 
-import fs from 'fs';
+import fs from "fs";
 
-import './globals.css'
-import './styles/main.scss'
+import "./globals.css";
+import "./styles/main.scss";
 
 // import type { Metadata } from 'next';
 // import Head from 'next/head';
 // import Script from 'next/script';
 
-import Footer from '../components/Footer';
-import TelemetryHead from '../components/TelemetryHead';
-import TelemetryBody from '../components/TelemetryBody';
-import TelemetryScript from '../components/TelemetryScript';
-import KhulnaSoftOpenSourceHeader from '@/components/OpenSourceHeader';
-import { isTelemetryEnabled } from './telemetry';
+import Footer from "../components/Footer";
+import TelemetryHead from "../components/TelemetryHead";
+import TelemetryBody from "../components/TelemetryBody";
+import TelemetryScript from "../components/TelemetryScript";
+import KhulnaSoftOpenSourceHeader from "@/components/OpenSourceHeader";
+import { isTelemetryEnabled } from "./telemetry";
 
 // export const metadata: Metadata = {
 //   title: 'KhulnaSoft Open Source',
@@ -27,7 +27,7 @@ import { isTelemetryEnabled } from './telemetry';
 // CONSIDER: if actually opensource.khulnasoft.com prod build, only then add telemetry
 // (right now any Next.js prod build will add telemetry)
 
-const startupJavaScript = fs.readFileSync('./src/app/startup.js', 'utf8');
+const startupJavaScript = fs.readFileSync("./src/app/startup.js", "utf8");
 
 export default function RootLayout({
   children,
@@ -60,45 +60,68 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <script 
-          dangerouslySetInnerHTML={
-            {
-              __html: startupJavaScript
-            }
-          }
+        <script
+          dangerouslySetInnerHTML={{
+            __html: startupJavaScript,
+          }}
         />
         <meta name="theme-color" content="#24292e" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/images/favicons/apple-touch-icon.png" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/images/favicons/favicon-32x32.png" />
-        <link rel="icon" type="image/png" sizes="16x16" href="/images/favicons/favicon-16x16.png" />
-        <meta name="msapplication-config" content="/images/favicons/browserconfig.xml" />
+        <link
+          rel="apple-touch-icon"
+          sizes="180x180"
+          href="/images/favicons/apple-touch-icon.png"
+        />
+        <link
+          rel="icon"
+          type="image/png"
+          sizes="32x32"
+          href="/images/favicons/favicon-32x32.png"
+        />
+        <link
+          rel="icon"
+          type="image/png"
+          sizes="16x16"
+          href="/images/favicons/favicon-16x16.png"
+        />
+        <meta
+          name="msapplication-config"
+          content="/images/favicons/browserconfig.xml"
+        />
         <meta name="msapplication-TileColor" content="#11100f" />
-        <link rel="shortcut icon" type="image/x-icon" href="/images/favicons/favicon.ico" />
-        <link rel="mask-icon" href="/images/favicons/safari-pinned-tab.svg" color="#11100f" />
-        <meta httpEquiv='cleartype' content='off' />
+        <link
+          rel="shortcut icon"
+          type="image/x-icon"
+          href="/images/favicons/favicon.ico"
+        />
+        <link
+          rel="mask-icon"
+          href="/images/favicons/safari-pinned-tab.svg"
+          color="#11100f"
+        />
+        <meta httpEquiv="cleartype" content="off" />
         {shouldRenderTelemetry && <TelemetryHead />}
       </head>
       <body className="page-loading no-js">
         {shouldRenderTelemetry && <TelemetryBody />}
-        
-        <a className="skip-to-content" href="#content" tabIndex={1}>skip to content</a>
-        
-        <KhulnaSoftOpenSourceHeader
-          site='opensource.khulnasoft.com'
-        />
-        
+
+        <a className="skip-to-content" href="#content" tabIndex={1}>
+          skip to content
+        </a>
+
+        <KhulnaSoftOpenSourceHeader site="opensource.khulnasoft.com" />
+
         <main id="content" className="main page-content" aria-label="Content">
           {children}
         </main>
-        
+
         <Footer />
-        
+
         {/* Scripts */}
         {/*
         <script src="/js/gsap.min.js"></script>
         <script src="/js/DrawSVGPlugin.min.js"></script>
         */}
-        
+
         {/* Production telemetry script */}
         {shouldRenderTelemetry && <TelemetryScript />}
       </body>

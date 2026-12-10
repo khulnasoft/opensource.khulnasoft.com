@@ -3,7 +3,7 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 //
 
-import React from 'react';
+import React from "react";
 
 type Resource = {
   title: string;
@@ -38,8 +38,8 @@ export default function CommunityResources() {
           <div className="d-md-flex">
             <div className="col-md-6 col-lg-5 mb-4 mb-md-0">
               <p>
-                We welcome you to our open communities. Please check out
-                our Code of Conduct to help us all participate with care.
+                We welcome you to our open communities. Please check out our
+                Code of Conduct to help us all participate with care.
               </p>
             </div>
             <div className="col-md-6 pl-md-4 pl-lg-6">

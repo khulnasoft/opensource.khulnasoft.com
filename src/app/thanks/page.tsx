@@ -3,15 +3,14 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 //
 
-import { Metadata } from 'next';
+import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: 'Thanks - Open Source used in this site',
+  title: "Thanks - Open Source used in this site",
 };
 
-
-import fs from 'fs';
-import path from 'path';
+import fs from "fs";
+import path from "path";
 
 const SHOW_SKIPS = false;
 
@@ -24,34 +23,35 @@ type FeaturedDependency = {
 
 const FEATURED_DEPENDENCIES: FeaturedDependency[] = [
   {
-    title: 'React',
-    identity: 'react',
-    repo: 'https://github.com/facebook/react',
-    description: 'A JavaScript library for building user interfaces.',
+    title: "React",
+    identity: "react",
+    repo: "https://github.com/facebook/react",
+    description: "A JavaScript library for building user interfaces.",
   },
   {
-    title: 'Next.js',
-    identity: 'nextjs',
-    repo: 'https://github.com/vercel/next.js/',
-    description: 'An opinionated framework for building server-rendered React applications.',
+    title: "Next.js",
+    identity: "nextjs",
+    repo: "https://github.com/vercel/next.js/",
+    description:
+      "An opinionated framework for building server-rendered React applications.",
   },
   {
-    title: 'Node.js',
-    identity: '@types/node',
-    repo: 'https://github.com/nodejs',
-    description: 'Node.js JavaScript runtime.',
+    title: "Node.js",
+    identity: "@types/node",
+    repo: "https://github.com/nodejs",
+    description: "Node.js JavaScript runtime.",
   },
   {
-    title: 'GitHub Primer CSS',
-    identity: '@primer/css',
-    repo: 'https://github.com/primer/css',
-    description: 'The CSS framework that powers GitHub.',
+    title: "GitHub Primer CSS",
+    identity: "@primer/css",
+    repo: "https://github.com/primer/css",
+    description: "The CSS framework that powers GitHub.",
   },
   {
-    title: 'BBC Color Contrast Checker',
-    repo: 'https://www.bbc.com/opensource/projects/project/color-contrast-checker',
-    identity: 'color-contrast-checker',
-    description: 'A color contrast checker for web accessibility.',
+    title: "BBC Color Contrast Checker",
+    repo: "https://www.bbc.com/opensource/projects/project/color-contrast-checker",
+    identity: "color-contrast-checker",
+    description: "A color contrast checker for web accessibility.",
   },
 ];
 
@@ -61,8 +61,7 @@ type DependencyEntry = {
   repo?: string;
 };
 
-const SKIP_DEPENDENCIES: string[] = [
-];
+const SKIP_DEPENDENCIES: string[] = [];
 
 const components: DependencyEntry[] = [];
 let dependencies: DependencyEntry[] = [];
@@ -75,14 +74,21 @@ function fromPackage(src: { name: string }[], dest: DependencyEntry[]) {
       continue;
     }
     try {
-      const dataPath = path.join(process.cwd(), 'node_modules', name, 'package.json');
+      const dataPath = path.join(
+        process.cwd(),
+        "node_modules",
+        name,
+        "package.json",
+      );
       if (!fs.existsSync(dataPath)) {
         if (SHOW_SKIPS) {
-          console.log(`skipping ${name}; no package.json or path issue: ${dataPath}`);
+          console.log(
+            `skipping ${name}; no package.json or path issue: ${dataPath}`,
+          );
         }
         continue;
       }
-      const data = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+      const data = JSON.parse(fs.readFileSync(dataPath, "utf8"));
       const entry: DependencyEntry = { title: data.title || data.name };
       const repo = getGitHubRepo(data.homepage);
       if (repo) {
@@ -97,7 +103,7 @@ function fromPackage(src: { name: string }[], dest: DependencyEntry[]) {
 
 function getGitHubRepo(...values: unknown[]) {
   for (const value of values) {
-    if (typeof value === 'string' && value.startsWith('https://github.com/')) {
+    if (typeof value === "string" && value.startsWith("https://github.com/")) {
       return value;
     }
   }
@@ -109,18 +115,34 @@ type LockEntry = {
 };
 
 // NPM lockfile v2/v3: top-level packages are keyed as "node_modules/<name>"
-const NODE_MODULES_PREFIX = 'node_modules/';
-const packageRaw = fs.readFileSync(path.join(process.cwd(), 'package-lock.json'), 'utf8');
+const NODE_MODULES_PREFIX = "node_modules/";
+const packageRaw = fs.readFileSync(
+  path.join(process.cwd(), "package-lock.json"),
+  "utf8",
+);
 const packageLock = JSON.parse(packageRaw);
 const lock = (packageLock.packages || {}) as Record<string, LockEntry>;
 const lockfile = Object.keys(lock)
-  .filter((key) => key.startsWith(NODE_MODULES_PREFIX) && !key.slice(NODE_MODULES_PREFIX.length).includes('/node_modules/'))
-  .map((key) => ({ name: key.slice(NODE_MODULES_PREFIX.length), dev: lock[key].dev }))
+  .filter(
+    (key) =>
+      key.startsWith(NODE_MODULES_PREFIX) &&
+      !key.slice(NODE_MODULES_PREFIX.length).includes("/node_modules/"),
+  )
+  .map((key) => ({
+    name: key.slice(NODE_MODULES_PREFIX.length),
+    dev: lock[key].dev,
+  }))
   .sort((a, b) => (a.name > b.name ? 1 : -1));
-fromPackage(lockfile.filter(dep => dep.dev !== true), components);
-fromPackage(lockfile.filter(dep => dep.dev === true), dependencies);
+fromPackage(
+  lockfile.filter((dep) => dep.dev !== true),
+  components,
+);
+fromPackage(
+  lockfile.filter((dep) => dep.dev === true),
+  dependencies,
+);
 
-dependencies = dependencies.sort((a, b) => (a.title > b.title) ? 1 : -1);
+dependencies = dependencies.sort((a, b) => (a.title > b.title ? 1 : -1));
 
 export default function Thanks() {
   return (
@@ -136,38 +158,43 @@ export default function Thanks() {
         <div className="wrapper my-6 py-4">
           <div className="col-md-10 col-lg-7 mx-auto">
             <h3 className="h4 font-weight-400 mb-4">
-              Open source projects power products and services around the world, many contributed to by KhulnaSoft engineers and teams along the way.
+              Open source projects power products and services around the world,
+              many contributed to by KhulnaSoft engineers and teams along the
+              way.
             </h3>
             <p>
-              Thousands of projects power this simple website alone. Thanks to all of
-              the participants of these communities for building great technology together.
+              Thousands of projects power this simple website alone. Thanks to
+              all of the participants of these communities for building great
+              technology together.
             </p>
           </div>
         </div>
       </div>
       <div className="wrapper py-6 my-6">
         <h3 className="h3">Powering this site</h3>
-      </div>  
+      </div>
       <div className="wrapper py-6 my-6">
         <div className="d-sm-flex flex-wrap">
           {FEATURED_DEPENDENCIES.map((dependency) => (
-            <div 
+            <div
               key={dependency.identity}
-              className="col-12 col-sm-6 col-md-4 col-lg-3 pr-sm-3 pr-lg-4 mb-6">
+              className="col-12 col-sm-6 col-md-4 col-lg-3 pr-sm-3 pr-lg-4 mb-6"
+            >
               <p>
                 {dependency.repo ? (
-                  <a 
-                    href={dependency.repo} 
-                    target="_blank" 
-                    rel= "noopener"
-                    className="link-arrow-external mt-3">{dependency.title}</a>
+                  <a
+                    href={dependency.repo}
+                    target="_blank"
+                    rel="noopener"
+                    className="link-arrow-external mt-3"
+                  >
+                    {dependency.title}
+                  </a>
                 ) : (
                   <span className="mt-3">{dependency.title}</span>
                 )}
               </p>
-              {dependency.description && (
-                <p>{dependency.description}</p>
-              )}
+              {dependency.description && <p>{dependency.description}</p>}
             </div>
           ))}
         </div>
@@ -181,52 +208,56 @@ export default function Thanks() {
           {components.map((component) => (
             <div
               key={component.title}
-              className="col-12 col-sm-6 col-md-4 col-lg-3 pr-sm-3 pr-lg-4 mb-6">
+              className="col-12 col-sm-6 col-md-4 col-lg-3 pr-sm-3 pr-lg-4 mb-6"
+            >
               <p>
                 {component.repo ? (
-                  <a 
-                    href={component.repo} 
-                    target="_blank" 
-                    rel= "noopener"
-                    className="link-arrow-external mt-3">{component.title}</a>
+                  <a
+                    href={component.repo}
+                    target="_blank"
+                    rel="noopener"
+                    className="link-arrow-external mt-3"
+                  >
+                    {component.title}
+                  </a>
                 ) : (
                   <span className="mt-3">{component.title}</span>
                 )}
               </p>
-              {component.description && (
-                <p>{component.description}</p>
-              )}
+              {component.description && <p>{component.description}</p>}
             </div>
           ))}
         </div>
       </div>
       <hr className="wrapper" />
       <div className="wrapper py-6 my-6">
-          <h3 className="h3">Development and build dependencies</h3>
+        <h3 className="h3">Development and build dependencies</h3>
       </div>
       <div className="wrapper py-6 my-6">
         <div className="d-sm-flex flex-wrap">
           {dependencies.map((dependency) => (
             <div
               key={dependency.title}
-              className="col-12 col-sm-6 col-md-4 col-lg-3 pr-sm-3 pr-lg-4 mb-6">
+              className="col-12 col-sm-6 col-md-4 col-lg-3 pr-sm-3 pr-lg-4 mb-6"
+            >
               <p>
                 {dependency.repo ? (
-                  <a 
-                    href={dependency.repo} 
-                    target="_blank" 
-                    rel= "noopener"
-                    className="link-arrow-external mt-3">{dependency.title}</a>
+                  <a
+                    href={dependency.repo}
+                    target="_blank"
+                    rel="noopener"
+                    className="link-arrow-external mt-3"
+                  >
+                    {dependency.title}
+                  </a>
                 ) : (
                   <span className="mt-3">{dependency.title}</span>
                 )}
               </p>
-              {dependency.description && (
-                <p>{dependency.description}</p>
-              )}
+              {dependency.description && <p>{dependency.description}</p>}
             </div>
           ))}
-          </div>
+        </div>
       </div>
     </article>
   );

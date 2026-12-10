@@ -2,17 +2,17 @@
 //  SCSS Settings
 // ---------------------------------------------------------------------
 
-
 // ----------------------------------------
 // Fonts
 // ----------------------------------------
 
 // Font weights: 400 | 700
-$sans-serif: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-$mono: 'SF-Mono', serif;
+$sans-serif:
+  -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+  Arial, sans-serif;
+$mono: "SF-Mono", serif;
 
-$icons: 'FabricMDL2Icons';
-
+$icons: "FabricMDL2Icons";
 
 // ----------------------------------------
 // Font Size/ Line Height
@@ -21,24 +21,19 @@ $main-font: $sans-serif;
 $base-font-size: 16px;
 $base-line-height: 1.5;
 
-
 // ----------------------------------------
 // Colors
 // ----------------------------------------
 
-
-$black: #11100F;
+$black: #11100f;
 $white: #ffffff;
-$brand: #258EDE;
-$brand-dark: darken(#258EDE, 8.4%);
+$brand: #258ede;
+$brand-dark: darken(#258ede, 8.4%);
 
-
-$gray: #11100F;
+$gray: #11100f;
 $gray: #323130;
 
-
-$error: #FF3333;
-
+$error: #ff3333;
 
 // ----------------------------------------
 // Breakpoints
@@ -62,11 +57,9 @@ $mobile: 1px;
   }
 }
 
-
 // ----------------------------------------
 // Global Variables
 // ----------------------------------------
-
 
 $header-breakpoint: $medium;
 

@@ -3,8 +3,8 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 //
 
-import { NextRequest, NextResponse } from 'next/server';
-import { githubFetch, GITHUB_ORG } from '@/lib/github';
+import { NextRequest, NextResponse } from "next/server";
+import { githubFetch, GITHUB_ORG } from "@/lib/github";
 
 type GitHubRepo = {
   name: string;
@@ -25,9 +25,9 @@ type GitHubSearchResponse = {
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
-  const q = searchParams.get('q') || '';
-  const languages = (searchParams.get('languages') || '')
-    .split(',')
+  const q = searchParams.get("q") || "";
+  const languages = (searchParams.get("languages") || "")
+    .split(",")
     .map((l) => l.trim())
     .filter(Boolean);
 
@@ -41,18 +41,18 @@ export async function GET(request: NextRequest) {
 
   try {
     const data = await githubFetch<GitHubSearchResponse>(
-      `/search/repositories?q=${encodeURIComponent(qualifiers.join(' '))}&sort=stars&order=desc&per_page=30`
+      `/search/repositories?q=${encodeURIComponent(qualifiers.join(" "))}&sort=stars&order=desc&per_page=30`,
     );
 
     const repos = data.items.map((repo) => ({
       name: repo.name,
-      description: repo.description || '',
+      description: repo.description || "",
       html_url: repo.html_url,
-      homepage: repo.homepage || '',
+      homepage: repo.homepage || "",
       forks_count: repo.forks_count,
       stargazers_count: repo.stargazers_count,
       open_issues_count: repo.open_issues_count,
-      language: repo.language || '',
+      language: repo.language || "",
     }));
 
     return NextResponse.json({
@@ -61,7 +61,10 @@ export async function GET(request: NextRequest) {
       repos,
     });
   } catch (error) {
-    console.error('Failed to fetch repositories:', error);
-    return NextResponse.json({ page: 1, totalPages: 0, repos: [] }, { status: 500 });
+    console.error("Failed to fetch repositories:", error);
+    return NextResponse.json(
+      { page: 1, totalPages: 0, repos: [] },
+      { status: 500 },
+    );
   }
 }

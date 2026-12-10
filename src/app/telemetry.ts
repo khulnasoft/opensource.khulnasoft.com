@@ -4,5 +4,5 @@
 //
 
 export function isTelemetryEnabled() {
-  return process.env.NEXT_ENABLE_TELEMETRY === '1';
+  return process.env.NEXT_ENABLE_TELEMETRY === "1";
 }

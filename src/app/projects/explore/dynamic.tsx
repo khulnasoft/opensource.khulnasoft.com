@@ -3,23 +3,23 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 //
 
-'use client';
+"use client";
 
-import { RepoForkedIcon, RepoIcon, StarIcon } from '@primer/octicons-react';
-import { useState, useEffect, type FormEvent } from 'react';
+import { RepoForkedIcon, RepoIcon, StarIcon } from "@primer/octicons-react";
+import { useState, useEffect, type FormEvent } from "react";
 
 const LANGUAGES = [
-  'C#',
-  'C++',
-  'Go',
-  'Java',
-  'JavaScript',
-  'PowerShell',
-  'Python',
-  'Ruby',
-  'Rust',
-  'Shell',
-  'TypeScript',
+  "C#",
+  "C++",
+  "Go",
+  "Java",
+  "JavaScript",
+  "PowerShell",
+  "Python",
+  "Ruby",
+  "Rust",
+  "Shell",
+  "TypeScript",
 ];
 
 type ProjectRepo = {
@@ -41,13 +41,13 @@ type ProjectsSearchResponse = {
 };
 
 export default function ExploreProjectsDynamic() {
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState("");
   const [projects, setProjects] = useState([] as ProjectRepo[]);
   const [filters, setFilters] = useState([] as string[]);
 
   useEffect(() => {
     // Fetch all projects on initial load
-    fetch('/api/repos')
+    fetch("/api/repos")
       .then((response) => response.json())
       .then((data: ProjectsSearchResponse) => {
         setProjects(data.repos); // Initial display
@@ -56,7 +56,9 @@ export default function ExploreProjectsDynamic() {
 
   const handleSearch = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    fetch(`/api/repos?q=${encodeURIComponent(searchQuery)}&languages=${filters.map((f) => encodeURIComponent(f)).join(',')}`)
+    fetch(
+      `/api/repos?q=${encodeURIComponent(searchQuery)}&languages=${filters.map((f) => encodeURIComponent(f)).join(",")}`,
+    )
       .then((response) => response.json())
       .then((data: ProjectsSearchResponse) => {
         setProjects(data.repos);
@@ -70,7 +72,9 @@ export default function ExploreProjectsDynamic() {
         : [...prevFilters, filter];
 
       // Trigger a new search with updated filters
-      fetch(`/api/repos?q=${encodeURIComponent(searchQuery)}&languages=${newFilters.map((f) => encodeURIComponent(f)).join(',')}`)
+      fetch(
+        `/api/repos?q=${encodeURIComponent(searchQuery)}&languages=${newFilters.map((f) => encodeURIComponent(f)).join(",")}`,
+      )
         .then((response) => response.json())
         .then((data: ProjectsSearchResponse) => {
           setProjects(data.repos);
@@ -85,9 +89,15 @@ export default function ExploreProjectsDynamic() {
       <header className="wrapper-full explore-header pb-4 pt-6">
         <div className="wrapper py-6">
           <h1 className="h2">Explore</h1>
-          <form onSubmit={handleSearch} className="search-form search-form--dark" role="search">
+          <form
+            onSubmit={handleSearch}
+            className="search-form search-form--dark"
+            role="search"
+          >
             <label htmlFor="project-search-field">
-              <span className="sr-only">Search open source projects on KhulnaSoft</span>
+              <span className="sr-only">
+                Search open source projects on KhulnaSoft
+              </span>
             </label>
             <input
               type="text"
@@ -100,7 +110,11 @@ export default function ExploreProjectsDynamic() {
             <button type="submit">Search</button>
           </form>
         </div>
-        <img className="explore-header__img" src="/images/direction/explore-shapes.svg" alt="" />
+        <img
+          className="explore-header__img"
+          src="/images/direction/explore-shapes.svg"
+          alt=""
+        />
       </header>
 
       <div className="explore-projects pt-4 pb-6">
@@ -147,7 +161,10 @@ const ProjectItem = ({ project }: { project: ProjectRepo }) => {
     <article className="project">
       {project?.social && (
         <figure className="project__social-image">
-          <img src={project.social} alt={`${project.name} social media image`} />
+          <img
+            src={project.social}
+            alt={`${project.name} social media image`}
+          />
         </figure>
       )}
       <div className="project__details">
@@ -160,38 +177,50 @@ const ProjectItem = ({ project }: { project: ProjectRepo }) => {
             target="_blank"
           >
             {project?.name}
-          </a>         
+          </a>
         </div>
         <p>{project.description}</p>
         <div className="project__meta">
           <div className="pr-4">
-            <span className="sr-only">{project.stargazers_count} favorites</span>
+            <span className="sr-only">
+              {project.stargazers_count} favorites
+            </span>
             <span aria-hidden="true">
-              <StarIcon /> <span className="format-number">{project.stargazers_count}</span>
+              <StarIcon />{" "}
+              <span className="format-number">{project.stargazers_count}</span>
             </span>
           </div>
           <div className="pr-4">
             <span className="sr-only">{project.forks_count} forks</span>
             <span aria-hidden="true">
-              <RepoForkedIcon /> <span className="format-number">{project.forks_count}</span>
+              <RepoForkedIcon />{" "}
+              <span className="format-number">{project.forks_count}</span>
             </span>
           </div>
           <div className="pr-4">
             <span className="sr-only">{project.language} issues</span>
             <span aria-hidden="true">
-              <span className="format-number">{project.language} project language</span>
+              <span className="format-number">
+                {project.language} project language
+              </span>
             </span>
           </div>
         </div>
       </div>
       <div className="project__urls">
-        <a className="project__repo_url" href={project?.html_url} target="_blank" rel="noopener noreferrer">
+        <a
+          className="project__repo_url"
+          href={project?.html_url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           <span>{project.name}</span>
           <span className="ms-icon ms-icon--Forward"></span>
         </a>
         {project?.homepage && (
-          <a className="project__homepage_url" href={project?.
-            homepage}
+          <a
+            className="project__homepage_url"
+            href={project?.homepage}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -202,4 +231,4 @@ const ProjectItem = ({ project }: { project: ProjectRepo }) => {
       </div>
     </article>
   );
-}
+};

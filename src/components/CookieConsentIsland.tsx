@@ -1,4 +1,4 @@
-import { useRef, useEffect } from 'react';
+import { useRef, useEffect } from "react";
 
 export function CookieConsentWrapper() {
   const ref = useRef<HTMLDivElement>(null);
@@ -9,7 +9,9 @@ export function CookieConsentWrapper() {
     if (window.tryInitializeWcp) {
       window.tryInitializeWcp();
     } else {
-      console.warn('The consent system is not available. Cookies will not be set.');
+      console.warn(
+        "The consent system is not available. Cookies will not be set.",
+      );
     }
   }, []);
 

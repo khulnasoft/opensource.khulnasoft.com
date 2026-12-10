@@ -3,12 +3,14 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 //
 
-import { NextResponse } from 'next/server';
-import { githubFetch, GITHUB_ORG, GitHubEvent } from '@/lib/github';
+import { NextResponse } from "next/server";
+import { githubFetch, GITHUB_ORG, GitHubEvent } from "@/lib/github";
 
 export async function GET() {
   try {
-    const events = await githubFetch<GitHubEvent[]>(`/orgs/${GITHUB_ORG}/events?per_page=60`);
+    const events = await githubFetch<GitHubEvent[]>(
+      `/orgs/${GITHUB_ORG}/events?per_page=60`,
+    );
 
     const seen = new Set<string>();
     const avatars: string[] = [];
@@ -23,7 +25,7 @@ export async function GET() {
 
     return NextResponse.json({ avatars });
   } catch (error) {
-    console.error('Failed to fetch avatars:', error);
+    console.error("Failed to fetch avatars:", error);
     return NextResponse.json({ avatars: [] }, { status: 500 });
   }
 }

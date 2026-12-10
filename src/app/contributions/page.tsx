@@ -3,13 +3,13 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 //
 
-import CommunityResources from "../components/CommunityResources"
+import CommunityResources from "../components/CommunityResources";
 import UpstreamContributionsWidget from "./components/UpstreamContributionsWidget";
 
-import { Metadata } from 'next';
+import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: 'Contributions to KhulnaSoft open source projects',
+  title: "Contributions to KhulnaSoft open source projects",
 };
 
 export default function Contributions() {
@@ -18,9 +18,7 @@ export default function Contributions() {
       <div className="page-header">
         <div className="wrapper d-md-flex">
           <div className="col-md-6 col-lg-6 mb-4 mb-md-0">
-            <h1 className="h2">
-              Contributions
-            </h1>
+            <h1 className="h2">Contributions</h1>
           </div>
           <div className="col-md-6 pl-md-4 col-lg-4">
             <p>
@@ -38,9 +36,7 @@ export default function Contributions() {
         </div>
       </div>
       <div className="wrapper py-6 my-6">
-        <h3 className="h3">
-          Recent contributions
-        </h3>
+        <h3 className="h3">Recent contributions</h3>
         <p>
           {`
           KhulnaSoft contributors are active in open source communities,
@@ -48,7 +44,8 @@ export default function Contributions() {
           `}
         </p>
         <p>
-          Here is some recent activity from KhulnaSoft open source projects on GitHub.
+          Here is some recent activity from KhulnaSoft open source projects on
+          GitHub.
         </p>
         <p>
           {`

@@ -3,7 +3,7 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 //
 
-import { NextResponse } from 'next/server';
+import { NextResponse } from "next/server";
 import {
   githubFetch,
   GITHUB_ORG,
@@ -12,7 +12,7 @@ import {
   eventActivityUrl,
   eventTitle,
   webhookEventType,
-} from '@/lib/github';
+} from "@/lib/github";
 
 type Event = {
   id: string;
@@ -28,24 +28,28 @@ type Event = {
 };
 
 const STREAM_EVENT_TYPES = new Set([
-  'PushEvent',
-  'PullRequestEvent',
-  'IssuesEvent',
-  'IssueCommentEvent',
-  'PullRequestReviewEvent',
-  'PullRequestReviewCommentEvent',
-  'CreateEvent',
-  'ReleaseEvent',
-  'WatchEvent',
-  'ForkEvent',
+  "PushEvent",
+  "PullRequestEvent",
+  "IssuesEvent",
+  "IssueCommentEvent",
+  "PullRequestReviewEvent",
+  "PullRequestReviewCommentEvent",
+  "CreateEvent",
+  "ReleaseEvent",
+  "WatchEvent",
+  "ForkEvent",
 ]);
 
 export async function GET() {
   try {
-    const events = await githubFetch<GitHubEvent[]>(`/orgs/${GITHUB_ORG}/events?per_page=60`);
+    const events = await githubFetch<GitHubEvent[]>(
+      `/orgs/${GITHUB_ORG}/events?per_page=60`,
+    );
 
     const activities: Event[] = events
-      .filter((event) => event.public !== false && STREAM_EVENT_TYPES.has(event.type))
+      .filter(
+        (event) => event.public !== false && STREAM_EVENT_TYPES.has(event.type),
+      )
       .slice(0, 30)
       .map((event) => {
         const { orgName, repoName } = orgRepoParts(event.repo.name);
@@ -70,7 +74,10 @@ export async function GET() {
       activities,
     });
   } catch (error) {
-    console.error('Failed to fetch activity stream:', error);
-    return NextResponse.json({ future: '', past: '', activities: [] }, { status: 500 });
+    console.error("Failed to fetch activity stream:", error);
+    return NextResponse.json(
+      { future: "", past: "", activities: [] },
+      { status: 500 },
+    );
   }
 }

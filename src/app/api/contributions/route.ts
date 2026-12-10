@@ -3,7 +3,7 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 //
 
-import { NextResponse } from 'next/server';
+import { NextResponse } from "next/server";
 import {
   githubFetch,
   GITHUB_ORG,
@@ -12,7 +12,7 @@ import {
   eventActivityUrl,
   eventTitle,
   webhookEventType,
-} from '@/lib/github';
+} from "@/lib/github";
 
 type Contribution = {
   repoName: string;
@@ -39,18 +39,20 @@ type Contribution = {
 };
 
 const CONTRIBUTION_EVENT_TYPES = new Set([
-  'PullRequestEvent',
-  'IssuesEvent',
-  'IssueCommentEvent',
-  'PullRequestReviewEvent',
-  'PullRequestReviewCommentEvent',
+  "PullRequestEvent",
+  "IssuesEvent",
+  "IssueCommentEvent",
+  "PullRequestReviewEvent",
+  "PullRequestReviewCommentEvent",
 ]);
 
 export async function GET() {
   const past = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
 
   try {
-    const events = await githubFetch<GitHubEvent[]>(`/orgs/${GITHUB_ORG}/events?per_page=60`);
+    const events = await githubFetch<GitHubEvent[]>(
+      `/orgs/${GITHUB_ORG}/events?per_page=60`,
+    );
 
     const contributions: Contribution[] = events
       .filter((event) => CONTRIBUTION_EVENT_TYPES.has(event.type))
@@ -67,19 +69,20 @@ export async function GET() {
           orgName,
           title: eventTitle(event),
           id: event.id,
-          context: merged ? 'merged' : undefined,
+          context: merged ? "merged" : undefined,
           payload: {
             number: pr?.number ?? p.issue?.number,
-            pull_request: pr?.number != null
-              ? {
-                  state: pr.state || 'open',
-                  merged,
-                  title: pr.title || null,
-                  number: pr.number,
-                }
-              : undefined,
+            pull_request:
+              pr?.number != null
+                ? {
+                    state: pr.state || "open",
+                    merged,
+                    title: pr.title || null,
+                    number: pr.number,
+                  }
+                : undefined,
           },
-          action: p.action || '',
+          action: p.action || "",
           created: event.created_at,
           actorLogin: event.actor.login,
           actorAvatar: event.actor.avatar_url,
@@ -95,7 +98,10 @@ export async function GET() {
       contributions,
     });
   } catch (error) {
-    console.error('Failed to fetch contributions:', error);
-    return NextResponse.json({ future: '', past, contributions: [] }, { status: 500 });
+    console.error("Failed to fetch contributions:", error);
+    return NextResponse.json(
+      { future: "", past, contributions: [] },
+      { status: 500 },
+    );
   }
 }

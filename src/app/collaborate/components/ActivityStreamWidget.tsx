@@ -3,24 +3,27 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 //
 
-'use client';
+"use client";
 
-import React from 'react';
+import React from "react";
 import {
   QueryClient,
   QueryClientProvider,
   useQuery,
-} from '@tanstack/react-query'
-import { BellSlashIcon, RepoIcon, SyncIcon } from '@primer/octicons-react';
-import { formatDistanceToNow } from 'date-fns';
-import { GitHubDescriptionFromType, ShowOcticonForType } from '@/app/contributions/components/UpstreamContributionsWidget';
-import Link from 'next/link';
+} from "@tanstack/react-query";
+import { BellSlashIcon, RepoIcon, SyncIcon } from "@primer/octicons-react";
+import { formatDistanceToNow } from "date-fns";
+import {
+  GitHubDescriptionFromType,
+  ShowOcticonForType,
+} from "@/app/contributions/components/UpstreamContributionsWidget";
+import Link from "next/link";
 
 // @cspell: ignore octicon
 
 const queryClient = new QueryClient();
 
-const QUERY_KEY = 'activity-stream';
+const QUERY_KEY = "activity-stream";
 
 const IS_LIVE = false;
 
@@ -39,12 +42,14 @@ type Event = {
 
 type GitHubStreamResponse = {
   future: string; // iso8601
-  past: string;   // iso8601
+  past: string; // iso8601
   activities: Event[];
 };
 
 function TimeAgo({ isoDate }: { isoDate: string }) {
-  return <span>{formatDistanceToNow(new Date(isoDate), { addSuffix: true })}</span>;
+  return (
+    <span>{formatDistanceToNow(new Date(isoDate), { addSuffix: true })}</span>
+  );
 }
 
 export default function ActivityStreamWidget() {
@@ -54,11 +59,10 @@ export default function ActivityStreamWidget() {
         <header className="mb-6 border-bottom pb-4">
           <div className="d-lg-flex flex-items-end flex-justify-between">
             <div>
-              <h2 className="h3">
-                Happening now
-              </h2>
+              <h2 className="h3">Happening now</h2>
               <p>
-                See the latest activity on GitHub with KhulnaSoft Open Source projects.
+                See the latest activity on GitHub with KhulnaSoft Open Source
+                projects.
               </p>
             </div>
             <div data-javascript-show="immediate" data-require-javascript="yes">
@@ -68,22 +72,18 @@ export default function ActivityStreamWidget() {
                     className="refresh"
                     id="toggle-feed"
                     href="#"
-                    title="Pause real-time activity feed"><span className="sr-only" id="toggle-text2">
+                    title="Pause real-time activity feed"
+                  >
+                    <span className="sr-only" id="toggle-text2">
                       Pause real-time activity feed
                     </span>
-                    <span
-                      id="toggle-text"
-                      aria-hidden="true">
+                    <span id="toggle-text" aria-hidden="true">
                       Pause
-                    </span> 
-                    <span
-                      id="pause-icon">
+                    </span>
+                    <span id="pause-icon">
                       <BellSlashIcon />
                     </span>
-                    <span
-                      id="resume-icon"
-                      style={{ display: 'none' }}
-                    >
+                    <span id="resume-icon" style={{ display: "none" }}>
                       <SyncIcon />
                     </span>
                   </a>
@@ -98,7 +98,10 @@ export default function ActivityStreamWidget() {
               <div className="col-12" id="activityFeed">
                 <noscript>
                   <h2>JavaScript is required for this interactive feature.</h2>
-                  <p>This page works best with JavaScript. The activity feeds are dynamically generated using a REST API and JavaScript.</p>
+                  <p>
+                    This page works best with JavaScript. The activity feeds are
+                    dynamically generated using a REST API and JavaScript.
+                  </p>
                 </noscript>
                 <ul className="project-list" id="activityList">
                   <ActivityStream />
@@ -124,9 +127,16 @@ export default function ActivityStreamWidget() {
                     or an opportunity to join in the fun.
                     `}
                   </p>
-                  <Link className="link-arrow text-white mt-4" href="/projects">Featured projects</Link>
+                  <Link className="link-arrow text-white mt-4" href="/projects">
+                    Featured projects
+                  </Link>
                   <br />
-                  <Link className="link-arrow text-white mt-4" href="/projects/explore">View all projects</Link>
+                  <Link
+                    className="link-arrow text-white mt-4"
+                    href="/projects/explore"
+                  >
+                    View all projects
+                  </Link>
                 </div>
               </div>
             </div>
@@ -142,8 +152,8 @@ function ActivityStream() {
   const { isPending, error, data } = useQuery<GitHubStreamResponse>({
     queryKey: [QUERY_KEY, continuation],
     queryFn: () =>
-      fetch('/api/stream').then((res) =>
-      // fetch('/api/stream' + (continuation ? '?future=' + encodeURIComponent(continuation) : '')).then((res) =>
+      fetch("/api/stream").then((res) =>
+        // fetch('/api/stream' + (continuation ? '?future=' + encodeURIComponent(continuation) : '')).then((res) =>
         res.json(),
       ),
   });
@@ -176,20 +186,28 @@ function ActivityStream() {
   }
 
   return activities.map((activity) => {
-    const { id, created, actorLogin, actorAvatar, type, activityUrl, repoName, orgName, title } = activity;
-    const description = GitHubDescriptionFromType(type, '');
-    const showOcticon = ShowOcticonForType(type, '');
+    const {
+      id,
+      created,
+      actorLogin,
+      actorAvatar,
+      type,
+      activityUrl,
+      repoName,
+      orgName,
+      title,
+    } = activity;
+    const description = GitHubDescriptionFromType(type, "");
+    const showOcticon = ShowOcticonForType(type, "");
 
     return (
       <li key={id}>
         <article className="activity">
-          <a
-            href={activityUrl}
-            target="_blank"
-            className="activity__avatar">
+          <a href={activityUrl} target="_blank" className="activity__avatar">
             <img
               src={actorAvatar}
-              alt={`Avatar image of GitHub user @${actorLogin}`} />
+              alt={`Avatar image of GitHub user @${actorLogin}`}
+            />
           </a>
           <div className="activity__body">
             <div className="activity__body-hd">
@@ -198,24 +216,18 @@ function ActivityStream() {
               </a>
               <p className="activity__activity">
                 <span>
-                  {showOcticon}
-                  {' '}
-                  {description}
-                  {' '}
+                  {showOcticon} {description}{" "}
                 </span>
                 &nbsp;
                 <TimeAgo isoDate={created} />
               </p>
             </div>
-            <a className='activity__title'
-               href={activityUrl}
-               target="_blank">
-                {title}
+            <a className="activity__title" href={activityUrl} target="_blank">
+              {title}
             </a>
             <div className="activity__footer">
               <RepoIcon />
-              <a target='_blank'
-              href={activityUrl}>
+              <a target="_blank" href={activityUrl}>
                 {orgName}/{repoName}
               </a>
             </div>

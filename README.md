@@ -24,11 +24,11 @@ This codebase is adapted from [khulnasoft/opensource.khulnasoft.com](https://git
 
 # Configuration
 
-| Variable | Purpose |
-| --- | --- |
-| `GITHUB_TOKEN` | Optional GitHub personal access token used by the `/api/*` routes. Without it, requests are unauthenticated (60 req/hour per IP rate limit). |
-| `NEXT_ENABLE_TELEMETRY` | Set to `1` to render telemetry components (disabled by default). |
-| `PORT` / `HOSTNAME` | Standard Next.js server settings for the standalone build. |
+| Variable                | Purpose                                                                                                                                      |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GITHUB_TOKEN`          | Optional GitHub personal access token used by the `/api/*` routes. Without it, requests are unauthenticated (60 req/hour per IP rate limit). |
+| `NEXT_ENABLE_TELEMETRY` | Set to `1` to render telemetry components (disabled by default).                                                                             |
+| `PORT` / `HOSTNAME`     | Standard Next.js server settings for the standalone build.                                                                                   |
 
 # Development
 

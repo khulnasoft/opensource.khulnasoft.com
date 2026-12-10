@@ -3,14 +3,14 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 //
 
-import CommunityResources from '../components/CommunityResources';
-import HelpWantedWidget from './components/HelpWantedWidget';
-import ActivityStreamWidget from './components/ActivityStreamWidget';
+import CommunityResources from "../components/CommunityResources";
+import HelpWantedWidget from "./components/HelpWantedWidget";
+import ActivityStreamWidget from "./components/ActivityStreamWidget";
 
-import { Metadata } from 'next';
+import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: 'Get involved with KhulnaSoft open source projects',
+  title: "Get involved with KhulnaSoft open source projects",
 };
 
 export default function Collaborate() {
@@ -19,9 +19,7 @@ export default function Collaborate() {
       <div className="page-header">
         <div className="wrapper d-md-flex">
           <div className="col-md-6 col-lg-6 mb-4 mb-md-0">
-            <h1 className="h2">
-            Get involved
-            </h1>
+            <h1 className="h2">Get involved</h1>
           </div>
           <div className="col-md-6 pl-md-4 col-lg-4">
             <p>

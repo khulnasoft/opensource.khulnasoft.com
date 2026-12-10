@@ -1,20 +1,19 @@
-
 // ---------------------------------------------------------------------
 //  Wrapper Styles (Horizontal Spacing)
 // ---------------------------------------------------------------------
 
 .wrapper {
-    @include wrapper;
+  @include wrapper;
 }
 
 .wrapper-wide {
-    @include wrapper;
-    max-width: 1440px;
+  @include wrapper;
+  max-width: 1440px;
 }
 
 .wrapper-full {
-    max-width: 100%;
-    overflow-x: hidden;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 // ----------------------------------------
@@ -22,6 +21,6 @@
 // ----------------------------------------
 
 .wrapper-thin {
-    @include wrapper;
-    max-width: 716px;
+  @include wrapper;
+  max-width: 716px;
 }

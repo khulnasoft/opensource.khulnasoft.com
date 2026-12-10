@@ -3,17 +3,18 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 //
 
-import Link from 'next/link';
-import React from 'react';
+import Link from "next/link";
+import React from "react";
 
 export default function Why() {
   return (
     <div className="split-content text-white">
-      <div className="split-content__content split-content__content--left" style={
-        {
-          backgroundColor: '#0070f2', // overriding color for more contrast
-        }
-      }>
+      <div
+        className="split-content__content split-content__content--left"
+        style={{
+          backgroundColor: "#0070f2", // overriding color for more contrast
+        }}
+      >
         <div data-animate-in="fade" data-animate-in-delay="200">
           <h2 className="mb-4">
             <span className="h5">KhulnaSoft&apos;s communities</span>
@@ -27,9 +28,17 @@ export default function Why() {
                 `}
           </p>
           <div className="mt-6">
-            <Link className="link-arrow" href="/collaborate#get-involved">Happening now</Link><br />
-            <Link className="link-arrow" href="/collaborate#get-started">Find a &quot;good first issue&quot;</Link><br />
-            <Link className="link-arrow" href="/projects">Featured projects</Link>
+            <Link className="link-arrow" href="/collaborate#get-involved">
+              Happening now
+            </Link>
+            <br />
+            <Link className="link-arrow" href="/collaborate#get-started">
+              Find a &quot;good first issue&quot;
+            </Link>
+            <br />
+            <Link className="link-arrow" href="/projects">
+              Featured projects
+            </Link>
           </div>
         </div>
 
@@ -50,13 +59,27 @@ export default function Why() {
             `}
           </p>
           <p className="p-lg font-weight-400">
-            Everything is developed publicly on GitHub and welcomes community contributions.
+            Everything is developed publicly on GitHub and welcomes community
+            contributions.
           </p>
 
           <div className="mt-6">
-            <Link className="link-arrow" href="/projects">Featured projects</Link><br />
-            <Link className="link-arrow" href="/projects/explore">Explore all projects</Link><br />
-            <Link className="link-arrow" href="https://github.com/khulnasoft" target="_blank" rel="noopener">KhulnaSoft on GitHub</Link>
+            <Link className="link-arrow" href="/projects">
+              Featured projects
+            </Link>
+            <br />
+            <Link className="link-arrow" href="/projects/explore">
+              Explore all projects
+            </Link>
+            <br />
+            <Link
+              className="link-arrow"
+              href="https://github.com/khulnasoft"
+              target="_blank"
+              rel="noopener"
+            >
+              KhulnaSoft on GitHub
+            </Link>
           </div>
         </div>
         <img src="/images/direction/dots-corner.svg" alt="" />

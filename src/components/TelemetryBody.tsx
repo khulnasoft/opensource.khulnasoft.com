@@ -3,9 +3,9 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 //
 
-'use client';
+"use client";
 
-import { CookieConsentWrapper } from './CookieConsentIsland';
+import { CookieConsentWrapper } from "./CookieConsentIsland";
 
 export default function TelemetryBody() {
   return (
@@ -23,5 +23,5 @@ export default function TelemetryBody() {
       />
       */}
     </>
-  )
+  );
 }

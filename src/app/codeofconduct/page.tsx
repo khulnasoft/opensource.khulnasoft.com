@@ -3,13 +3,12 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 //
 
-import { Metadata } from 'next';
-import Link from 'next/link';
+import { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: 'Code of Conduct for KhulnaSoft  open source projects',
+  title: "Code of Conduct for KhulnaSoft  open source projects",
 };
-
 
 export default function CodeOfConduct() {
   return (
@@ -17,13 +16,18 @@ export default function CodeOfConduct() {
       <div className="page-header">
         <div className="wrapper d-md-flex">
           <div className="col-md-6 col-lg-6 mb-4 mb-md-0">
-            <p>KhulnaSoft  Open Source</p>
+            <p>KhulnaSoft Open Source</p>
             <h1 className="h2">Code of Conduct</h1>
           </div>
           <div className="col-md-6 pl-md-4 col-lg-4">
             <p>Have a question?</p>
             <div data-animate-in="fade" data-animate-in-delay="240">
-              <Link className="link-arrow text-white mt-4" href="/codeofconduct/faq/">Read our FAQ</Link>
+              <Link
+                className="link-arrow text-white mt-4"
+                href="/codeofconduct/faq/"
+              >
+                Read our FAQ
+              </Link>
             </div>
           </div>
         </div>
@@ -58,36 +62,52 @@ export default function CodeOfConduct() {
             </p>
           </div>
           <div className="pb-6">
-            <h3 className="h3">
-              Our Standards
-            </h3>
+            <h3 className="h3">Our Standards</h3>
             <p>
-              Examples of behavior that contributes to a positive environment for our community include:
+              Examples of behavior that contributes to a positive environment
+              for our community include:
             </p>
             <ul>
               <li>Demonstrating empathy and kindness toward other people</li>
-              <li>Being respectful of differing opinions, viewpoints, and experiences</li>
+              <li>
+                Being respectful of differing opinions, viewpoints, and
+                experiences
+              </li>
               <li>Giving and gracefully accepting constructive feedback</li>
-              <li>Accepting responsibility and apologizing to those affected by our mistakes, and learning from the experience</li>
-              <li>Focusing on what is best not just for us as individuals, but for the overall community</li>
+              <li>
+                Accepting responsibility and apologizing to those affected by
+                our mistakes, and learning from the experience
+              </li>
+              <li>
+                Focusing on what is best not just for us as individuals, but for
+                the overall community
+              </li>
             </ul>
             <br />
-            <p>
-              Examples of unacceptable behavior include:
-            </p>
+            <p>Examples of unacceptable behavior include:</p>
             <ul>
-              <li>The use of sexualized language or imagery, and sexual attention or advances of any kind</li>
-              <li>Trolling, insulting or derogatory comments, and personal or political attacks</li>
+              <li>
+                The use of sexualized language or imagery, and sexual attention
+                or advances of any kind
+              </li>
+              <li>
+                Trolling, insulting or derogatory comments, and personal or
+                political attacks
+              </li>
               <li>Public or private harassment</li>
               <li>Disruptive behavior</li>
-              <li>Publishing others&apos; private information, such as a physical or email address, without their explicit permission</li>
-              <li>Other conduct which could reasonably be considered inappropriate in a professional setting</li>
+              <li>
+                Publishing others&apos; private information, such as a physical
+                or email address, without their explicit permission
+              </li>
+              <li>
+                Other conduct which could reasonably be considered inappropriate
+                in a professional setting
+              </li>
             </ul>
           </div>
           <div className="pb-6">
-            <h3 className="h3">
-              Enforcement Responsibilities
-            </h3>
+            <h3 className="h3">Enforcement Responsibilities</h3>
             <p>
               {`
               Community leaders are responsible for clarifying and enforcing our standards of acceptable 
@@ -104,9 +124,7 @@ export default function CodeOfConduct() {
             </p>
           </div>
           <div className="pb-6">
-            <h3 className="h3">
-              Scope
-            </h3>
+            <h3 className="h3">Scope</h3>
             <p>
               {`
               This Code of Conduct applies within all community spaces, and also applies when an individual 
@@ -123,24 +141,28 @@ export default function CodeOfConduct() {
             </p>
           </div>
           <div className="pb-6">
-            <h3 className="h3">
-              Enforcement and Reporting
-            </h3>
+            <h3 className="h3">Enforcement and Reporting</h3>
             <p>
               {`
               We encourage all communities to resolve issues on their own whenever possible. Instances of 
               abusive, harassing, or otherwise unacceptable behavior should be reported to the community
               leaders responsible for enforcement in a given project or to `}
               <a
-              className="link-standard" href="mailto:opensource@khulnasoft.com">
+                className="link-standard"
+                href="mailto:opensource@khulnasoft.com"
+              >
                 opensource@khulnasoft.com
-                </a>.
+              </a>
+              .
               {`
               Please also rKhulnaSoft nt safety concerns to `}
               <a
-              href="mailto:opensource@khulnasoft.com" className="link-standard">
+                href="mailto:opensource@khulnasoft.com"
+                className="link-standard"
+              >
                 opensource@khulnasoft.com
-              </a>.
+              </a>
+              .
             </p>
             <p>
               {`
@@ -148,12 +170,10 @@ export default function CodeOfConduct() {
               in the Code of Conduct FAQ. All project and community leaders are obligated to respect 
               the privacy and security of the reporter of any incident.
               `}
-            </p> 
+            </p>
           </div>
           <div className="pb-6">
-            <h3 className="h3">
-              Responsible Use of AI-Generated Content
-            </h3>
+            <h3 className="h3">Responsible Use of AI-Generated Content</h3>
             <p>
               {`
               We are excited about the innovation and the opportunities that generative AI tools like 
@@ -161,13 +181,22 @@ export default function CodeOfConduct() {
               and in alignment with our shared values of integrity, respect, and authenticity.
               `}
             </p>
-            <p>
-              When using generative AI to contribute to the community:
-            </p>
+            <p>When using generative AI to contribute to the community:</p>
             <ul>
-              <li><strong>Take ownership of your contributions.</strong> You are responsible for the content you share.</li>
-              <li><strong>Review and revise AI-generated responses before posting.</strong> Ensure they reflect your own understanding and voice.</li>
-              <li><strong>Apply your expertise </strong> to validate that the information is accurate, relevant, and helpful.</li>
+              <li>
+                <strong>Take ownership of your contributions.</strong> You are
+                responsible for the content you share.
+              </li>
+              <li>
+                <strong>
+                  Review and revise AI-generated responses before posting.
+                </strong>{" "}
+                Ensure they reflect your own understanding and voice.
+              </li>
+              <li>
+                <strong>Apply your expertise </strong> to validate that the
+                information is accurate, relevant, and helpful.
+              </li>
             </ul>
             <p>
               {`
@@ -176,36 +205,78 @@ export default function CodeOfConduct() {
               Please refer to the enforcement section for more details.
               `}
             </p>
-          </div>          
+          </div>
           <div className="pb-6">
-            <h3 className="h3">
-              Attribution
-            </h3>
+            <h3 className="h3">Attribution</h3>
             <p>
-              This Code of Conduct is adapted from the <a href="https://www.contributor-covenant.org" 
-              className="link-standard" target="_new">Contributor Covenant</a>, version 2.0, available 
-              at <a href="https://www.contributor-covenant.org/version/2/0/code_of_conduct.html" 
-              className="link-standard" target="_new">
+              This Code of Conduct is adapted from the{" "}
+              <a
+                href="https://www.contributor-covenant.org"
+                className="link-standard"
+                target="_new"
+              >
+                Contributor Covenant
+              </a>
+              , version 2.0, available at{" "}
+              <a
+                href="https://www.contributor-covenant.org/version/2/0/code_of_conduct.html"
+                className="link-standard"
+                target="_new"
+              >
                 https://www.contributor-covenant.org/version/2/0/code_of_conduct.html
-              </a>.
+              </a>
+              .
             </p>
             <p>
-              Community Impact Guidelines were inspired by <a href="https://github.com/mozilla/inclusion" 
-              className="link-standard" target="_new">Mozilla&apos;s code of conduct enforcement ladder</a>.
+              Community Impact Guidelines were inspired by{" "}
+              <a
+                href="https://github.com/mozilla/inclusion"
+                className="link-standard"
+                target="_new"
+              >
+                Mozilla&apos;s code of conduct enforcement ladder
+              </a>
+              .
             </p>
             <p>
-              Expanding scope to include external impact on community health inspired by <a 
-              href="https://opensource.fb.com/code-of-conduct/" className="link-standard" 
-              target="_new">Facebook&apos;s Open Source Code of Conduct</a> and <a
-              href="https://www.mozilla.org/about/governance/policies/participation/" 
-              className="link-standard" target="_new">Mozilla&apos;s Community Participation Guidelines</a>.
+              Expanding scope to include external impact on community health
+              inspired by{" "}
+              <a
+                href="https://opensource.fb.com/code-of-conduct/"
+                className="link-standard"
+                target="_new"
+              >
+                Facebook&apos;s Open Source Code of Conduct
+              </a>{" "}
+              and{" "}
+              <a
+                href="https://www.mozilla.org/about/governance/policies/participation/"
+                className="link-standard"
+                target="_new"
+              >
+                Mozilla&apos;s Community Participation Guidelines
+              </a>
+              .
             </p>
             <p>
-              For answers to common questions about this code of conduct, see the FAQ at <a 
-              href="https://www.contributor-covenant.org/faq" className="link-standard" 
-              target="_new">https://www.contributor-covenant.org/faq</a>. Translations are 
-              available at <a href="https://www.contributor-covenant.org/translations" className="link-standard" 
-              target="_new">https://www.contributor-covenant.org/translations</a>.
+              For answers to common questions about this code of conduct, see
+              the FAQ at{" "}
+              <a
+                href="https://www.contributor-covenant.org/faq"
+                className="link-standard"
+                target="_new"
+              >
+                https://www.contributor-covenant.org/faq
+              </a>
+              . Translations are available at{" "}
+              <a
+                href="https://www.contributor-covenant.org/translations"
+                className="link-standard"
+                target="_new"
+              >
+                https://www.contributor-covenant.org/translations
+              </a>
+              .
             </p>
           </div>
         </div>

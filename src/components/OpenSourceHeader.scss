@@ -8,24 +8,25 @@
 
 // Variables
 $white: #ffffff;
-$black: #11100F;
-$brand: #258EDE;
+$black: #11100f;
+$brand: #258ede;
 $brand-dark: color.adjust($brand, $lightness: -8.4%);
 $gray: #323130;
 $gray-800: #2f363d !default;
 $gray-200: #e1e4e8 !default;
-$error: #FF3333;
+$error: #ff3333;
 
 @font-face {
-	font-family: 'FabricMDL2Icons';
-	src: url('../assets/fonts/FabExMDL2.woff') format('woff2'),
-			url('../assets/fonts/FabExMDL2.woff') format('woff'),
-			url('../assets/fonts/FabExMDL2.ttf') format('truetype');
-	font-weight: normal;
-	font-style: normal;
+  font-family: "FabricMDL2Icons";
+  src:
+    url("../assets/fonts/FabExMDL2.woff") format("woff2"),
+    url("../assets/fonts/FabExMDL2.woff") format("woff"),
+    url("../assets/fonts/FabExMDL2.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
 }
 
-$icons: 'FabricMDL2Icons';
+$icons: "FabricMDL2Icons";
 
 // ----------------------------------------
 // Breakpoints
@@ -55,62 +56,60 @@ $header-height: 64px;
 // ---------------------------------------------------------------------
 
 @mixin clearfix {
-	&:after {
-			content: "";
-			display: table;
-			clear: both;
-	}
+  &:after {
+    content: "";
+    display: table;
+    clear: both;
+  }
 }
 
 @mixin wrapper {
-	width: $wrapper-percentage;
-	margin: 0 auto;
-	max-width: $wrapper-width;
-	transition: max-width $transition;
+  width: $wrapper-percentage;
+  margin: 0 auto;
+  max-width: $wrapper-width;
+  transition: max-width $transition;
 }
 
 @mixin cover-parent {
-	position: absolute;
-	width: 100%;
-	height: 100%;
-	top: 0;
-	left: 0;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
 }
 
 @mixin visually-hidden {
-	border: 0;
-	clip: rect(0 0 0 0);
-	height: 1px;
-	margin: -1px;
-	overflow: hidden;
-	padding: 0;
-	position: absolute;
-	width: 1px;
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  width: 1px;
 }
 
 @mixin bg-image {
-	position: absolute;
-	width: 100%;
-	height: 100%;
-	top: 0;
-	left: 0;
-	z-index: -1;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: -1;
 
-	img {
-			position: absolute;
-			object-fit: cover;
-			width: 100%;
-			height: 100%;
-	}
+  img {
+    position: absolute;
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+  }
 
-	&.bg-image--fallback {
-
-			img {
-					display: none;
-			}
-	}
+  &.bg-image--fallback {
+    img {
+      display: none;
+    }
+  }
 }
-
 
 // ----------------------------------------
 // Global Variables
@@ -127,145 +126,137 @@ $wrapper-percentage: 92%;
 $wrapper-width: 1440px;
 $wrapper-padding: calc((100% - $wrapper-percentage) / 2);
 
-
-
-
-
-
-
-
-
-
-
-
 // ---------------------------------------------------------------------
 //  Global Header Styles
 // ---------------------------------------------------------------------
 
-
 body {
-	padding-top: $header-height-sm;
+  padding-top: $header-height-sm;
 
-	@include start-at($header-breakpoint) {
-		padding-top: $header-height;
-	}
+  @include start-at($header-breakpoint) {
+    padding-top: $header-height;
+  }
 }
 
 #site-header {
-	position: fixed;
-	top: 0;
-	left: 0;
-	z-index: 8;
-	width: 100%;
-	padding: 0;
-	color: $white;
-	transition: opacity $trans, filter $trans, background $trans, visibility $trans;
-	font-size: 13px;
-	border-bottom: 1px solid #484644;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 8;
+  width: 100%;
+  padding: 0;
+  color: $white;
+  transition:
+    opacity $trans,
+    filter $trans,
+    background $trans,
+    visibility $trans;
+  font-size: 13px;
+  border-bottom: 1px solid #484644;
 
-	svg {
-		display: block;
-	}
+  svg {
+    display: block;
+  }
 
-	&.is-sticky {
-		opacity: 0;
-		visibility: hidden;
+  &.is-sticky {
+    opacity: 0;
+    visibility: hidden;
 
-		&.scrolling-up {
-			background: $black;
-			opacity: 1;
-			visibility: inherit;
-		}
-	}
-
-	@include start-at($header-breakpoint) {
-		//background: transparent;
+    &.scrolling-up {
+      background: $black;
+      opacity: 1;
+      visibility: inherit;
     }
+  }
+
+  @include start-at($header-breakpoint) {
+    //background: transparent;
+  }
 }
 
 #site-header-dev {
-	position: fixed;
-	top: 0;
-	left: 0;
-	z-index: 8;
-	width: 100%;
-	padding: 0;
-	color: $white;
-	transition: opacity $trans, filter $trans, background $trans, visibility $trans;
-	font-size: 13px;
-	border-bottom: 1px solid #484644;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 8;
+  width: 100%;
+  padding: 0;
+  color: $white;
+  transition:
+    opacity $trans,
+    filter $trans,
+    background $trans,
+    visibility $trans;
+  font-size: 13px;
+  border-bottom: 1px solid #484644;
 
-	svg {
-		display: block;
-	}
+  svg {
+    display: block;
+  }
 
-	&.is-sticky {
-		opacity: 0;
-		visibility: hidden;
+  &.is-sticky {
+    opacity: 0;
+    visibility: hidden;
 
-		&.scrolling-up {
-			background: $black;
-			opacity: 1;
-			visibility: inherit;
-		}
-	}
-
-	@include start-at($header-breakpoint) {
-		//background: transparent;
+    &.scrolling-up {
+      background: $black;
+      opacity: 1;
+      visibility: inherit;
     }
+  }
+
+  @include start-at($header-breakpoint) {
+    //background: transparent;
+  }
 }
 
 .site-header__inner {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	height: $header-height-sm;
-	background: $black;
-	position: relative;
-	z-index: 9;
-	width: 100%;
-	padding: 0 0 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: $header-height-sm;
+  background: $black;
+  position: relative;
+  z-index: 9;
+  width: 100%;
+  padding: 0 0 0 20px;
 
-	// Preserve the dark brand bar in Windows High Contrast (forced-colors)
-	// themes such as Desert. Otherwise the background is forced to the system
-	// Canvas color (light) while the white SVG logo stays white, dropping the
-	// "KhulnaSoft | Open Source" text contrast to ~1.04:1.
-	@media (forced-colors: active) {
-		forced-color-adjust: none;
-	}
+  // Preserve the dark brand bar in Windows High Contrast (forced-colors)
+  // themes such as Desert. Otherwise the background is forced to the system
+  // Canvas color (light) while the white SVG logo stays white, dropping the
+  // "KhulnaSoft | Open Source" text contrast to ~1.04:1.
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+  }
 
-	@include start-at($header-breakpoint) {
-		height: $header-height;
-		padding: 0 3%;
-    }
+  @include start-at($header-breakpoint) {
+    height: $header-height;
+    padding: 0 3%;
+  }
 }
 
 .site-header-dev__inner {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	height: $header-height-sm;
-	background: repeating-linear-gradient(
-    -45deg,
-    $black,
-    #444 50%
-);
-background-size: 40px 40px; /* Adjust width and height of stripes */
-	position: relative;
-	z-index: 9;
-	width: 100%;
-	padding: 0 0 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: $header-height-sm;
+  background: repeating-linear-gradient(-45deg, $black, #444 50%);
+  background-size: 40px 40px; /* Adjust width and height of stripes */
+  position: relative;
+  z-index: 9;
+  width: 100%;
+  padding: 0 0 0 20px;
 
-	// Preserve the dark brand bar in Windows High Contrast (forced-colors)
-	// themes so the white SVG logo remains readable.
-	@media (forced-colors: active) {
-		forced-color-adjust: none;
-	}
+  // Preserve the dark brand bar in Windows High Contrast (forced-colors)
+  // themes so the white SVG logo remains readable.
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+  }
 
-	@include start-at($header-breakpoint) {
-		height: $header-height;
-		padding: 0 3%;
-    }
+  @include start-at($header-breakpoint) {
+    height: $header-height;
+    padding: 0 3%;
+  }
 }
 
 // body.menu-is-open #site-header {
@@ -276,132 +267,127 @@ background-size: 40px 40px; /* Adjust width and height of stripes */
 // Logo
 // ----------------------------------------
 
-
 .site-logo {
-	position: relative;
-	z-index: 9;
-	margin: 0;
-	padding: 0;
-	width: 200px;
+  position: relative;
+  z-index: 9;
+  margin: 0;
+  padding: 0;
+  width: 200px;
 
-	@include start-at($small) {
-		//width: 25%;
-		margin-right: 32px;
-		width: 260px;
-	}
+  @include start-at($small) {
+    //width: 25%;
+    margin-right: 32px;
+    width: 260px;
+  }
 
-	@include start-at($header-breakpoint) {
-		//width: 25%;
-		margin-right: 32px;
-		width: 200px;
-	}
+  @include start-at($header-breakpoint) {
+    //width: 25%;
+    margin-right: 32px;
+    width: 200px;
+  }
 
-	@include start-at($large) {
-		//width: 25%;
-		margin-right: 48px;
-		width: 260px;
-	}
+  @include start-at($large) {
+    //width: 25%;
+    margin-right: 48px;
+    width: 260px;
+  }
 
-	a {
-		display: block;
-		width: 100%;
-		max-width: 100%;
-		position: relative;
-	}
+  a {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    position: relative;
+  }
 
-	img {
-		display: block;
-		width: 100%;
-		transition: opacity 0.2s ease;
-	}
+  img {
+    display: block;
+    width: 100%;
+    transition: opacity 0.2s ease;
+  }
 }
-
 
 // ----------------------------------------
 // Nav
 // ----------------------------------------
 
 .site-header__nav {
-	display: flex;
-	align-items: center;
-	justify-content: flex-start;
-	flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-grow: 1;
 
-	@include stop-at($header-breakpoint) {
-        display: none !important;
-        border: 0;
-        clip: rect(0 0 0 0);
-        height: 1px;
-        margin: -1px;
-        overflow: hidden;
-        padding: 0;
-        position: absolute;
-        width: 1px;
+  @include stop-at($header-breakpoint) {
+    display: none !important;
+    border: 0;
+    clip: rect(0 0 0 0);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    width: 1px;
+  }
+
+  li {
+    margin-right: 16px;
+
+    @include start-at($large) {
+      margin-right: 24px;
+    }
+  }
+
+  a {
+    position: relative;
+    color: $white;
+
+    &:before {
+      content: "";
+      width: 100%;
+      height: 3px;
+      background: $brand;
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      display: block;
+      transform-origin: center;
+      transform: scaleX(0);
+      transition: transform $trans;
     }
 
-	li {
-		margin-right: 16px;
+    &.external {
+      display: flex;
 
-		@include start-at($large) {
-			margin-right: 24px;
-		}
-	}
+      &:after {
+        // XX from oss site: font-family: $icons;
+        font-family: $icons;
+        content: "\E72A";
+        transform: rotate(-45deg);
+        display: block;
+        transition: transform $trans;
+        margin-left: 4px;
+      }
 
-	a {
-		position: relative;
-		color: $white;
+      &:hover:after {
+        transform: translate3d(2px, -1px, 0) rotate(-45deg);
+      }
+    }
+  }
 
-		&:before {
-			content: '';
-			width: 100%;
-			height: 3px;
-			background: $brand;
-			position: absolute;
-			bottom: -6px;
-			left: 0;
-			display: block;
-			transform-origin: center;
-			transform: scaleX(0);
-			transition: transform $trans;
-		}
+  li a:hover {
+    text-decoration: none;
+    &:before {
+      transform: scaleX(0.6);
+    }
+  }
 
-		&.external {
-			display: flex;
+  li.is-active a:before {
+    transform: scaleX(1);
+  }
 
-			&:after {
-						// XX from oss site: font-family: $icons;
-						font-family: $icons;
-		        content: '\E72A';
-		        transform: rotate(-45deg);
-		        display: block;
-		        transition: transform $trans;
-		        margin-left: 4px;
-		    }
-
-			&:hover:after {
-				transform: translate3d(2px, -1px, 0) rotate(-45deg);
-			}
-		}
-	}
-
-	li a:hover {
-		text-decoration: none;
-		&:before {
-			transform: scaleX(.6);
-		}
-	}
-
-	li.is-active a:before {
-		transform: scaleX(1);
-	}
-
-	@include stop-at($header-breakpoint) {
-		display: none;
-	}
-
+  @include stop-at($header-breakpoint) {
+    display: none;
+  }
 }
-
-
 
 // ----------------------------------------
 // Utilities
@@ -411,11 +397,11 @@ background-size: 40px 40px; /* Adjust width and height of stripes */
   & {
     transition: opacity $trans;
   }
-  
+
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  
+
   .sign-in {
     display: none;
     @include start-at($header-breakpoint) {
@@ -424,191 +410,183 @@ background-size: 40px 40px; /* Adjust width and height of stripes */
   }
 }
 
-
 // ----------------------------------------
 // Burger
 // ----------------------------------------
 
 .nav-trigger {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background $trans;
-    width: $header-height-sm;
-    height: $header-height-sm;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background $trans;
+  width: $header-height-sm;
+  height: $header-height-sm;
 
-	@include start-at($header-breakpoint) {
-		display: none;
-	}
+  @include start-at($header-breakpoint) {
+    display: none;
+  }
 
-    &:hover {
-        cursor: pointer;
-    }
+  &:hover {
+    cursor: pointer;
+  }
 
-    img {
-        position: absolute;
-        transition: opacity 0.1s ease;
-    }
+  img {
+    position: absolute;
+    transition: opacity 0.1s ease;
+  }
 
-    .open-menu {
-        opacity: 1;
-    }
-    .close-menu {
-        opacity: 0;
-    }
+  .open-menu {
+    opacity: 1;
+  }
+  .close-menu {
+    opacity: 0;
+  }
 }
 
 body.menu-is-open {
-	.nav-trigger {
-		background: $gray-800;
-	}
+  .nav-trigger {
+    background: $gray-800;
+  }
 }
-
-
 
 // ----------------------------------------
 // Search
 // ----------------------------------------
 
-
 form.search-form {
-	display: flex;
-	position: relative;
-	font-size: 13px;
+  display: flex;
+  position: relative;
+  font-size: 13px;
 
-	label {
-		display: block;
-		position: absolute;
-		top: 50%;
-		left: 8px;
-		transform: translate3d(0, -50%, 0);
+  label {
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 8px;
+    transform: translate3d(0, -50%, 0);
 
-		svg {
-			width: 16px;
-			height: 16px;
-			fill: currentColor;
-		}
-	}
+    svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+  }
 
-	input {
-		border: 1px solid #F3F2F1;
-		border-radius: 2px;
-		background: transparent;
-		width: 100%;
-		height: 40px;
-		padding: 0 18px 0 30px;
-		color: $gray-200;
-		font-size: 13px !important;
-	}
+  input {
+    border: 1px solid #f3f2f1;
+    border-radius: 2px;
+    background: transparent;
+    width: 100%;
+    height: 40px;
+    padding: 0 18px 0 30px;
+    color: $gray-200;
+    font-size: 13px !important;
+  }
 }
 
 .site-header__search {
+  .search-trigger {
+    width: $header-height-sm;
+    transition: opacity $trans;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-	.search-trigger {
-		width: $header-height-sm;
-		transition: opacity $trans;
-		display: flex;
-		align-items: center;
-		justify-content: center;
+    &:hover {
+      cursor: pointer;
+      opacity: 0.7;
+    }
 
-		&:hover {
-			cursor: pointer;
-			opacity: 0.7;
-		}
+    @include start-at($header-breakpoint) {
+      display: none;
+    }
+  }
 
-		@include start-at($header-breakpoint) {
-			display: none;
-		}
-	}
+  .search-form {
+    display: none;
 
-	.search-form {
-		display: none;
+    @include start-at($header-breakpoint) {
+      display: flex;
+    }
 
-		@include start-at($header-breakpoint) {
-			display: flex;
-		}
-
-		@include start-at($large) {
-			width: 254px;
-		}
-	}
+    @include start-at($large) {
+      width: 254px;
+    }
+  }
 }
 
 .search-form-mobile {
-	position: fixed;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	top: 0;
-	background: $black;
-	padding: 0;
-    z-index: 9;
-    right: 108px;
-    width: calc(100% - 128px);
-    height: 54px;
-	display: none;
+  position: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  top: 0;
+  background: $black;
+  padding: 0;
+  z-index: 9;
+  right: 108px;
+  width: calc(100% - 128px);
+  height: 54px;
+  display: none;
 
-	form {
-		width: 100%;
+  form {
+    width: 100%;
 
-		label {
-			@include visually-hidden;
-		}
+    label {
+      @include visually-hidden;
+    }
 
-		input {
-			padding: 0 16px;
-		}
-	}
-
+    input {
+      padding: 0 16px;
+    }
+  }
 }
 
 body.search-is-open {
-	overflow: hidden;
+  overflow: hidden;
 
-	.search-form-mobile {
-		display: flex;
-	}
+  .search-form-mobile {
+    display: flex;
+  }
 }
-
 
 // ----------------------------------------
 // Sign In
 // ----------------------------------------
 
 .sign-in {
-	display: flex;
-	align-items: center;
-	justify-content: flex-end;
-	margin-left: 24px;
-	font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-left: 24px;
+  font-size: 13px;
 
-	@include start-at($large) {
-		margin-left: 40px;
-	}
+  @include start-at($large) {
+    margin-left: 40px;
+  }
 
-	transition: opacity $trans;
+  transition: opacity $trans;
 
-	&:hover {
-		opacity: 0.6;
-	}
+  &:hover {
+    opacity: 0.6;
+  }
 }
 
 .account-img {
-	display: block;
-	width: 36px;
-	height: 36px;
-	margin-left: 12px;
-	// xx oss site: background: url('../images/svgs/signin.svg') center / cover no-repeat;
+  display: block;
+  width: 36px;
+  height: 36px;
+  margin-left: 12px;
+  // xx oss site: background: url('../images/svgs/signin.svg') center / cover no-repeat;
 }
 
 .site-header__utilities {
+  .sign-in {
+    display: none;
 
-	.sign-in {
-		display: none;
-
-		@include start-at($header-breakpoint) {
-			display: flex;
-		}
-	}
+    @include start-at($header-breakpoint) {
+      display: flex;
+    }
+  }
 }

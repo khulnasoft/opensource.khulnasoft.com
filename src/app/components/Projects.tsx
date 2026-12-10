@@ -3,9 +3,9 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 //
 
-import React from 'react';
-import { getHighlightedProjects } from '../projects/data';
-import Link from 'next/link';
+import React from "react";
+import { getHighlightedProjects } from "../projects/data";
+import Link from "next/link";
 
 function chooseRandom<T>(arr: T[], num: number) {
   const shuffled = arr.sort(() => 0.5 - Math.random());
@@ -20,7 +20,11 @@ export default function Projects() {
 
   return (
     <div className="wrapper pt-6 pb-4 mt-6 mb-4">
-      <div className="text-center mb-6" data-animate-in="up" data-animate-in-delay="200">
+      <div
+        className="text-center mb-6"
+        data-animate-in="up"
+        data-animate-in-delay="200"
+      >
         <h2 className="h3">Projects</h2>
         <p>
           {`
@@ -29,7 +33,11 @@ export default function Projects() {
           `}
         </p>
       </div>
-      <div className="tile-list" data-animate-in="up" data-animate-in-delay="400">
+      <div
+        className="tile-list"
+        data-animate-in="up"
+        data-animate-in-delay="400"
+      >
         {random.map((project) => (
           <a
             className="tile"
@@ -48,15 +56,19 @@ export default function Projects() {
                   alt=""
                 />
               )}
-              <h3 className="h4 text-brand font-weight-600 mb-3">{project.title}</h3>
+              <h3 className="h4 text-brand font-weight-600 mb-3">
+                {project.title}
+              </h3>
               <p>{project.description}</p>
             </div>
           </a>
         ))}
-        </div>
-        <div className="text-center mt-6 pb-6">
-            <Link className="link-arrow text-brand" href="/projects">Explore KhulnaSoft projects</Link>
-        </div>
+      </div>
+      <div className="text-center mt-6 pb-6">
+        <Link className="link-arrow text-brand" href="/projects">
+          Explore KhulnaSoft projects
+        </Link>
+      </div>
     </div>
   );
 }
