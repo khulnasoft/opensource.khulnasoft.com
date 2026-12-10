@@ -1,0 +1,37 @@
+//
+// Copyright (c) KhulnaSoft, Ltd.
+// Licensed under the MIT license. See LICENSE file in the project root for full license information.
+//
+
+
+// ---------------------------------------------------------------------
+//  @font face
+// ---------------------------------------------------------------------
+
+
+
+
+@font-face {
+  font-family: 'FabricMDL2Icons';
+  src: url('../../../assets/fonts/FabExMDL2.woff') format('woff2'),
+      url('../../../assets/fonts/FabExMDL2.woff') format('woff'),
+      url('../../../assets/fonts/FabExMDL2.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'SF-Mono';
+  src: url("../../../assets/fonts/sfmono-regular-webfont.woff2") format("woff2"),
+       url("../../../assets/fonts/sfmono-regular-webfont.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'SF-Mono';
+  src: url("../../../assets/fonts/sfmono-medium-webfont.woff2") format("woff2"),
+       url("../../../assets/fonts/sfmono-medium-webfont.woff") format("woff");
+  font-weight: 500;
+  font-style: normal;
+}
