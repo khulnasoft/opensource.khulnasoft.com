@@ -65,7 +65,8 @@ export default function RootLayout({
             __html: startupJavaScript,
           }}
         />
-        <meta name="theme-color" content="#24292e" />
+        <meta name="theme-color" content="#258ede" />
+        <link rel="manifest" href="/images/favicons/site.webmanifest" />
         <link
           rel="apple-touch-icon"
           sizes="180x180"
@@ -87,7 +88,7 @@ export default function RootLayout({
           name="msapplication-config"
           content="/images/favicons/browserconfig.xml"
         />
-        <meta name="msapplication-TileColor" content="#11100f" />
+        <meta name="msapplication-TileColor" content="#258ede" />
         <link
           rel="shortcut icon"
           type="image/x-icon"
@@ -96,9 +97,24 @@ export default function RootLayout({
         <link
           rel="mask-icon"
           href="/images/favicons/safari-pinned-tab.svg"
-          color="#11100f"
+          color="#258ede"
         />
         <meta httpEquiv="cleartype" content="off" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="KhulnaSoft Open Source" />
+        <meta
+          property="og:title"
+          content="Open source projects and samples from KhulnaSoft"
+        />
+        <meta
+          property="og:description"
+          content="KhulnaSoft builds security tooling, cloud infrastructure, and AI projects in the open — and invites the community to build with us."
+        />
+        <meta
+          property="og:image"
+          content="https://opensource.khulnasoft.com/images/social/og-image.png"
+        />
+        <meta name="twitter:card" content="summary_large_image" />
         {shouldRenderTelemetry && <TelemetryHead />}
       </head>
       <body className="page-loading no-js">

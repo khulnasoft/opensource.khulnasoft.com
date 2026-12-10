@@ -9,12 +9,7 @@ import React from "react";
 export default function Why() {
   return (
     <div className="split-content text-white">
-      <div
-        className="split-content__content split-content__content--left"
-        style={{
-          backgroundColor: "#0070f2", // overriding color for more contrast
-        }}
-      >
+      <div className="split-content__content split-content__content--left">
         <div data-animate-in="fade" data-animate-in-delay="200">
           <h2 className="mb-4">
             <span className="h5">KhulnaSoft&apos;s communities</span>

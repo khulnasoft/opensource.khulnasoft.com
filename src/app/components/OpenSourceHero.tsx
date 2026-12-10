@@ -21,9 +21,9 @@ export default function OpenSourceHero() {
             >
               Open.
               <br />
-              Collaborative.
+              Secure.
               <br />
-              Flexible.
+              Together.
             </h1>
             <p
               className="p-lg text-white col-md-11 col-lg-9"
@@ -31,8 +31,8 @@ export default function OpenSourceHero() {
               x-data-animate-in-delay="220"
             >
               {`
-              Open Source enables KhulnaSoft products and services to
-              bring choice, technology and community to our customers.
+              KhulnaSoft builds security tooling, cloud infrastructure, and AI
+              projects in the open — and invites the community to build with us.
               `}
             </p>
             <div data-animate-in="fade" data-animate-in-delay="240">
